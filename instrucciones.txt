@@ -1,0 +1,92 @@
+Desarrolla una aplicación web tipo CRUD usando las tecnologías que prefieras. 
+Usando springboot y react
+
+Tu aplicación debe gestionar una tareas pendientes
+
+La aplicación debe permitir:
+Registrar nuevos elementos.
+Consultar una lista de elementos.
+Editar elementos existentes.
+Eliminar elementos.
+Cada registro debe tener al menos 4 campos.
+
+El proyecto debe subirse a GitHub y contener un archivo README.md con:
+Nombre del proyecto.
+Descripción.
+Tecnologías utilizadas.
+Funcionalidades.
+Instrucciones para ejecutar el proyecto.
+Evidencias o capturas de pantalla.
+Indicación de si se usó IA y para qué.
+
+Sin embargo se deberá poder explicar el funcionamiento general de su proyecto.
+
+Revisión
+
+Criterio                                  Puntos
+Repositorio en GitHub.         10
+README completo.               10
+Interfaz funcional.                 15
+Crear registros                      15
+Consultar registros.              15
+Editar registros.                     15
+Eliminar registros.                 10
+Organización del código.     10
+
+Cosas para trabajar:
+
+Back:
+como /backend-pro realiza la estructura del proyecto la cual consistira en la organizacion modular siendo:
+module
+    controller
+        mapper
+        dto
+    repository
+    service
+    entity
+config
+    cors
+    utils
+exceptions
+    globalexception
+response
+    apiresponse
+
+consideraciones:
+no uses if else en cadena dentro de cada uno
+if() {} else if() {} else if() {} else 
+
+separa las validaciones
+no retornes ResponseEntity<ApiResponse<>> retorna ApiResponse<>
+
+crea las validaciones en utils donde se crearan las validaciones con la dependencia que agregaras para las mismas, usando los patterns
+
+crea dto separados no juntos que cada uno tenga su responsabilidad
+
+en cada archivo separa sus responsabilidades, no metas logica en el controller, para eso estan los services,
+
+crea los archivos llamandolos
+entidadRepository, entidadService, mi entidad son tareas pendientes
+
+configura las exceptions para que se manden con el mensaje claro
+
+Front:
+como /frontend-pro realiza el consumo del back, creando la configuracion de axios, con sus interceptores de respuesta
+usando sweetalert2 para las alertas
+haciendo los campos con validaciones reactivas, que tiren las validaciones correspondientes al campo, no juntes validaciones, que sean por casos, solo numeros, solo letras, estructura
+crea en un archivo los patterns que se usaran y en ese mismo hazlas y usalas en los campos, mostrando los errores de las validaciones
+
+cosa importante, que la interfaz sea llamativa pero no tanto, algo sutil
+
+separa las cosas por archivos evitando mezclar las cosas si es pattern, todos los pattern en el mismo arhivo
+
+configura el front y back para que funcione bien entre ambos
+
+base de datos mysql:
+
+nombre de la base de datos:
+diagnostico
+
+para eso configura el application.properties para que la use
+usuario root
+contraseña cristian
